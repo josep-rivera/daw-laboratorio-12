@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clientes</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Feather Icons (Tailwind compatible) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-50">
+<div layout:fragment="content" class="max-w-6xl mx-auto py-10 px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+
+    <!-- Encabezado -->
+    <div class="flex flex-col sm:flex-row justify-between items-center bg-white shadow-md p-6 rounded-2xl border border-gray-200">
+        <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+            <i data-feather="users" class="text-blue-600"></i>
+            Gestión de Clientes
+        </h2>
+
+        <div class="flex gap-3 mt-4 sm:mt-0">
+            <a href="/home"
+               class="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg shadow-sm transition">
+                <i data-feather="arrow-left"></i>
+                Volver al Inicio
+            </a>
+
+            <a href="/clientes/nuevo"
+               class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm transition">
+                <i data-feather="user-plus"></i>
+                Nuevo Cliente
+            </a>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full border-collapse">
+                <thead class="bg-gray-100 text-gray-700 text-sm uppercase">
+                <tr>
+                    <th class="px-6 py-3 text-left font-semibold">ID</th>
+                    <th class="px-6 py-3 text-left font-semibold">DNI</th>
+                    <th class="px-6 py-3 text-left font-semibold">Nombre Completo</th>
+                    <th class="px-6 py-3 text-left font-semibold">Teléfono</th>
+                    <th class="px-6 py-3 text-left font-semibold">Correo</th>
+                    <th class="px-6 py-3 text-center font-semibold">Acciones</th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 text-sm">
+                <tr th:each="cliente : ${clientes}" class="hover:bg-gray-50 transition">
+                    <td class="px-6 py-3" th:text="${cliente.idCliente}"></td>
+                    <td class="px-6 py-3" th:text="${cliente.dni}"></td>
+                    <td class="px-6 py-3 font-medium text-gray-800" th:text="${cliente.nombreCompleto}"></td>
+                    <td class="px-6 py-3" th:text="${cliente.telefono}"></td>
+                    <td class="px-6 py-3 text-gray-600" th:text="${cliente.correo}"></td>
+                    <td class="px-6 py-3 text-center">
+                        <div class="flex justify-center gap-2">
+                            <a th:href="@{/clientes/editar/{id}(id=${cliente.idCliente})}"
+                               class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-yellow-100 text-yellow-600 hover:bg-yellow-200 transition"
+                               title="Editar">
+                                <i data-feather="edit-3"></i>
+                            </a>
+                            <a th:href="@{/clientes/eliminar/{id}(id=${cliente.idCliente})}"
+                               class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition"
+                               onclick="return confirm('¿Está seguro de eliminar este cliente?')"
+                               title="Eliminar">
+                                <i data-feather="trash-2"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(clientes)}">
+                    <td colspan="6" class="text-center py-5 text-gray-500 italic">
+                        No hay clientes registrados
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    feather.replace();
+</script>
+</body>
+</html>

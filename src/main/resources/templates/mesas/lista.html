@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Mesas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-gray-800">
+<div layout:fragment="content" class="max-w-6xl mx-auto py-10">
+
+    <!-- Encabezado -->
+    <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-semibold text-blue-700 flex items-center gap-2">
+            <i class="bi bi-grid-3x3-gap-fill text-blue-600"></i>
+            Gestión de Mesas
+        </h2>
+        <a href="/mesas/nuevo"
+           class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2.5 rounded-lg shadow transition">
+            <i class="bi bi-plus-circle"></i> Nueva Mesa
+        </a>
+    </div>
+
+    <!-- Tarjetas resumen -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5 text-center">
+            <h3 class="text-3xl font-bold text-green-600" th:text="${#lists.size(disponibles)}">0</h3>
+            <p class="text-sm text-gray-600 flex justify-center items-center gap-1">
+                <i class="bi bi-check-circle text-green-500"></i> Disponibles
+            </p>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5 text-center">
+            <h3 class="text-3xl font-bold text-red-600" th:text="${#lists.size(ocupadas)}">0</h3>
+            <p class="text-sm text-gray-600 flex justify-center items-center gap-1">
+                <i class="bi bi-x-circle text-red-500"></i> Ocupadas
+            </p>
+        </div>
+    </div>
+
+    <!-- Tabla de Mesas -->
+    <div class="bg-white border border-gray-200 shadow-sm rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm text-left text-gray-700">
+                <thead class="bg-blue-600 text-white">
+                <tr>
+                    <th class="px-6 py-3">Número</th>
+                    <th class="px-6 py-3">Capacidad</th>
+                    <th class="px-6 py-3">Estado</th>
+                    <th class="px-6 py-3 text-center">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="mesa : ${mesas}"
+                    class="border-b hover:bg-blue-50 transition">
+                    <td class="px-6 py-3 font-medium" th:text="${mesa.numero}"></td>
+                    <td class="px-6 py-3" th:text="${mesa.capacidad} + ' personas'"></td>
+                    <td class="px-6 py-3">
+                        <span th:if="${mesa.estado == 'DISPONIBLE'}"
+                              class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                            DISPONIBLE
+                        </span>
+                        <span th:if="${mesa.estado == 'OCUPADA'}"
+                              class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">
+                            OCUPADA
+                        </span>
+                        <span th:if="${mesa.estado == 'RESERVADA'}"
+                              class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                            RESERVADA
+                        </span>
+                        <span th:if="${mesa.estado == 'MANTENIMIENTO'}"
+                              class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-200 text-gray-700">
+                            MANTENIMIENTO
+                        </span>
+                    </td>
+                    <td class="px-6 py-3 text-center space-x-2">
+                        <a th:href="@{/mesas/editar/{id}(id=${mesa.idMesa})}"
+                           class="inline-flex items-center justify-center w-9 h-9 bg-yellow-400 hover:bg-yellow-500 text-white rounded-md transition">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+
+                        <a th:if="${mesa.estado == 'DISPONIBLE'}"
+                           th:href="@{/mesas/ocupar/{id}(id=${mesa.idMesa})}"
+                           class="inline-flex items-center justify-center w-9 h-9 bg-blue-500 hover:bg-blue-600 text-white rounded-md transition">
+                            <i class="bi bi-check-lg"></i>
+                        </a>
+
+                        <a th:if="${mesa.estado == 'OCUPADA'}"
+                           th:href="@{/mesas/liberar/{id}(id=${mesa.idMesa})}"
+                           class="inline-flex items-center justify-center w-9 h-9 bg-green-600 hover:bg-green-700 text-white rounded-md transition">
+                            <i class="bi bi-unlock"></i>
+                        </a>
+
+                        <a th:if="${mesa.estado == 'DISPONIBLE'}"
+                           th:href="@{/mesas/eliminar/{id}(id=${mesa.idMesa})}"
+                           onclick="return confirm('¿Está seguro de eliminar esta mesa?')"
+                           class="inline-flex items-center justify-center w-9 h-9 bg-red-600 hover:bg-red-700 text-white rounded-md transition">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(mesas)}">
+                    <td colspan="4" class="px-6 py-6 text-center text-gray-500">No hay mesas registradas</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

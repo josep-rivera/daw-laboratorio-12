@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Cliente</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Heroicons (Tailwind Icons) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-50">
+<div layout:fragment="content" class="max-w-3xl mx-auto py-12">
+
+    <!-- Título -->
+    <div class="flex items-center justify-between mb-10">
+        <div class="border-l-4 border-blue-600 pl-3">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <i data-feather="user" class="text-blue-600"></i>
+                <span th:if="${cliente.idCliente == null}">Nuevo Cliente</span>
+                <span th:if="${cliente.idCliente != null}">Editar Cliente</span>
+            </h2>
+        </div>
+        <a href="/clientes" class="text-blue-600 hover:text-blue-800 text-sm flex items-center gap-1">
+            <i data-feather="arrow-left-circle"></i>
+            Volver
+        </a>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-white rounded-2xl p-10 shadow-md border border-gray-200">
+        <form th:action="${cliente.idCliente == null} ? @{/clientes/guardar} : @{/clientes/actualizar/{id}(id=${cliente.idCliente})}"
+              th:object="${cliente}" method="post" class="space-y-6">
+
+            <!-- Fila 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">DNI <span class="text-red-500">*</span></label>
+                    <input type="text" th:field="*{dni}" maxlength="8"
+                           class="w-full mt-1 p-2.5 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                           th:classappend="${#fields.hasErrors('dni')} ? 'border-red-500'">
+                    <p class="text-red-500 text-sm mt-1" th:if="${#fields.hasErrors('dni')}" th:errors="*{dni}"></p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Teléfono</label>
+                    <input type="text" th:field="*{telefono}" maxlength="9"
+                           class="w-full mt-1 p-2.5 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                           th:classappend="${#fields.hasErrors('telefono')} ? 'border-red-500'">
+                    <p class="text-red-500 text-sm mt-1" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></p>
+                </div>
+            </div>
+
+            <!-- Fila 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Nombres <span class="text-red-500">*</span></label>
+                    <input type="text" th:field="*{nombres}"
+                           class="w-full mt-1 p-2.5 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                           th:classappend="${#fields.hasErrors('nombres')} ? 'border-red-500'">
+                    <p class="text-red-500 text-sm mt-1" th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Apellidos <span class="text-red-500">*</span></label>
+                    <input type="text" th:field="*{apellidos}"
+                           class="w-full mt-1 p-2.5 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                           th:classappend="${#fields.hasErrors('apellidos')} ? 'border-red-500'">
+                    <p class="text-red-500 text-sm mt-1" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></p>
+                </div>
+            </div>
+
+            <!-- Correo -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700">Correo Electrónico</label>
+                <input type="email" th:field="*{correo}"
+                       class="w-full mt-1 p-2.5 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                       th:classappend="${#fields.hasErrors('correo')} ? 'border-red-500'">
+                <p class="text-red-500 text-sm mt-1" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
+            </div>
+
+            <!-- Botones -->
+            <div class="flex justify-end gap-3 pt-6 border-t border-gray-200">
+                <a href="/clientes"
+                   class="flex items-center gap-2 px-5 py-2.5 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition">
+                    <i data-feather="x-circle"></i> Cancelar
+                </a>
+                <button type="submit"
+                        class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-md hover:bg-blue-700 shadow-sm transition">
+                    <i data-feather="save"></i> Guardar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    feather.replace();
+</script>
+</body>
+</html>

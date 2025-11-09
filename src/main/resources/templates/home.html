@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Inicio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-gray-800 font-sans">
+<div layout:fragment="content" class="max-w-6xl mx-auto py-10 px-6">
+
+    <!-- Título principal -->
+    <h1 class="text-3xl font-semibold text-blue-800 mb-10 text-center flex items-center justify-center gap-3">
+        <i class="bi bi-shop text-blue-700 text-4xl"></i>
+        Bienvenido al Sistema de Gestión de Restaurante
+    </h1>
+
+    <!-- Tarjetas principales -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Clientes -->
+        <div class="bg-white rounded-2xl shadow-md hover:shadow-lg transition p-6 flex flex-col items-center text-center border border-slate-200">
+            <i class="bi bi-people-fill text-blue-600 text-5xl mb-4"></i>
+            <h5 class="text-lg font-semibold text-gray-800 mb-2">Clientes</h5>
+            <p class="text-gray-500 mb-6">Gestiona la información de tus clientes.</p>
+            <a href="/clientes"
+               class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition shadow-sm">
+                <i class="bi bi-arrow-right-circle"></i> Ir a Clientes
+            </a>
+        </div>
+
+        <!-- Mesas -->
+        <div class="bg-white rounded-2xl shadow-md hover:shadow-lg transition p-6 flex flex-col items-center text-center border border-slate-200">
+            <i class="bi bi-grid-3x3-gap-fill text-indigo-400 text-5xl mb-4"></i>
+            <h5 class="text-lg font-semibold text-gray-800 mb-2">Mesas</h5>
+            <p class="text-gray-500 mb-6">Administra las mesas del restaurante.</p>
+            <a href="/mesas"
+               class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition shadow-sm">
+                <i class="bi bi-arrow-right-circle"></i> Ir a Mesas
+            </a>
+        </div>
+
+        <!-- Reportes -->
+        <div class="bg-white rounded-2xl shadow-md hover:shadow-lg transition p-6 flex flex-col items-center text-center border border-slate-200 opacity-80">
+            <i class="bi bi-clipboard-data-fill text-blue-400 text-5xl mb-4"></i>
+            <h5 class="text-lg font-semibold text-gray-800 mb-2">Reportes</h5>
+            <p class="text-gray-500 mb-6">Consulta estadísticas y reportes.</p>
+            <button disabled
+                    class="flex items-center gap-2 bg-gray-200 text-gray-500 px-4 py-2 rounded-lg cursor-not-allowed shadow-sm">
+                <i class="bi bi-hourglass-split"></i> Próximamente
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
